@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+bme280_readings.csv
+*.aux
+*.log
+*.out
+*.toc
+*.pdf

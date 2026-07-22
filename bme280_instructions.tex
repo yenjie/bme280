@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    columns=fullflexible,
+    backgroundcolor=\color{gray!8}
+}
+
+\title{BME280 CSV Logging and Plotting Instructions}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Install the Python Libraries}
+
+From this repository, create and activate a virtual environment:
+
+\begin{lstlisting}[language=bash]
+cd ~/sensors/bme280
+python3 -m venv venv
+source venv/bin/activate
+\end{lstlisting}
+
+Upgrade \texttt{pip} and install the required Python libraries:
+
+\begin{lstlisting}[language=bash]
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+\end{lstlisting}
+
+The requirements file installs:
+
+\begin{lstlisting}
+sparkfun-qwiic-bme280
+matplotlib
+\end{lstlisting}
+
+On Raspberry Pi, make sure I2C is enabled before reading from the sensor.
+
+\section{Test the Sensor}
+
+Run the one-shot sensor test:
+
+\begin{lstlisting}[language=bash]
+python test_bme280.py
+\end{lstlisting}
+
+\section{Log Sensor Data to CSV}
+
+Run the CSV logging script:
+
+\begin{lstlisting}[language=bash]
+python log_bme280_csv.py
+\end{lstlisting}
+
+The script records one BME280 reading every minute and appends it to:
+
+\begin{lstlisting}
+bme280_readings.csv
+\end{lstlisting}
+
+The CSV file contains the following columns:
+
+\begin{lstlisting}
+timestamp,temperature_celsius,humidity_percent,pressure_pa
+\end{lstlisting}
+
+Stop logging with \texttt{Ctrl+C}.
+
+\section{Plot the CSV Results}
+
+After data has been recorded, run:
+
+\begin{lstlisting}[language=bash]
+python plot_bme280_csv.py
+\end{lstlisting}
+
+This opens a Matplotlib window with three separate panels:
+
+\begin{itemize}
+    \item Temperature versus time
+    \item Humidity versus time
+    \item Pressure versus time
+\end{itemize}
+
+\section{Show a Live-Updating Plot}
+
+To keep a plot window open and refresh it periodically from the CSV file, run:
+
+\begin{lstlisting}[language=bash]
+python live_plot_bme280_csv.py
+\end{lstlisting}
+
+The live plot reloads \texttt{bme280\_readings.csv} every 60 seconds and updates
+the same three panels on screen. Close the plot window to stop the live display.
+
+\end{document}
